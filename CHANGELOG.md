@@ -7,7 +7,8 @@ Questions, corrections or missing schools: **ram@adsopen.org**
 
 | Version | Released | Rows | Summary |
 |---|---|---:|---|
-| **v9** | 2026-10-10 | 1,471,114 | 2,149 missing schools added in Telangana and West Bengal; 3 more added by hand; 6 names corrected |
+| **v10** | 2026-10-22 | 1,472,123 | 1,009 missing schools added in Kerala, Tamil Nadu, Karnataka and Andhra Pradesh |
+| v9 | 2026-10-10 | 1,471,114 | 2,149 missing schools added in Telangana and West Bengal; 3 more added by hand; 6 names corrected |
 | v8 | 2026-10-07 | 1,468,962 | Operational schools only; 314 names corrected; 385 IB/Cambridge copies identified; 2 missing schools added |
 | v2 | 2026-08-12 | 1,696,488 | v1 + 15 class-range fixes + 1,045 IB and Cambridge schools |
 | v1 | not released | 1,695,443 | The UDISE+ extract as retrieved |
@@ -22,8 +23,9 @@ versions that were never published, and their effects are listed under v8 below.
 This is what we expect to clean next. It is a forecast, not a promise: items may move, and anything that changes will be
 recorded under its version above.
 
-- **More missing schools, state by state.** v9 re-collected Telangana and West Bengal district by district (see below).
-  The remaining states and the organisation-filed schools follow, about one state a day.
+- **More missing schools, state by state.** v9 re-collected Telangana and West Bengal district by district, and v10
+  Kerala, Tamil Nadu, Karnataka and Andhra Pradesh (see below). The remaining states and the organisation-filed schools
+  follow, a few states at a time.
 - **More IB/Cambridge copies.** About 80 groups of IB/Cambridge records were left out of the v8 review because the match
   was uncertain. They are being reviewed now, so more records will probably be marked `duplicate`.
 - **A review of IB/Cambridge links to same-name campuses**, e.g. "The Shri Ram School" (Gurugram), where an
@@ -33,6 +35,42 @@ recorded under its version above.
 Later, not expected this week:
 - A real state for the organisation-filed schools (KVS, NVS, IAF, Navy).
 - Class ranges for international schools that have no UDISE twin.
+
+---
+
+## v10 (2026-10-22)
+
+Files in the release:
+
+| File | What it is |
+|---|---|
+| `ads-schools-v10.csv.gz` | The dataset. Same 13 columns as v2, v8 and v9, in the same order. |
+| `changes_since_v9.csv` | **Every row-level change since v9** (1,009 rows, all additions). Columns: `udise_code`, `change`, `column`, `before`, `after`. For each added school, `after` gives its name, district and how it was found. |
+
+Nothing was removed, and no v9 record changed.
+
+### 1,009 missing schools added in Kerala, Tamil Nadu, Karnataka and Andhra Pradesh
+
+The four states were collected again from UDISE+ **district by district**, in the same way as Telangana and West Bengal
+were for v9 (see below for why the original pincode-by-pincode collection missed schools). Only **Operational** schools
+were kept, and anything already in the directory was skipped.
+
+| State | Added |
+|---|---:|
+| Kerala | 19 |
+| Tamil Nadu | 141 |
+| Karnataka | 600 |
+| Andhra Pradesh | 249 |
+| **Total** | **1,009** |
+
+- Each new school is matched to its IGOD district in the same way as the rest of the file.
+- Names are as UDISE+ writes them, with stray spaces and commas tidied.
+- 40 of them share a name with another school in the same district, so they carry an area label, e.g.
+  "MAHARISHI VIDYA MANDIR, Choolai" or "OAKLAND SCHOOL, Kanchili". The existing schools keep their names.
+- 2 share a name and pincode with a listed school but teach different classes, so they carry the class range instead:
+  "NARAYANA EM HIGH SCHOOL (Classes 1-8)" (Chittoor) and "OXFORD EM SCHOOL (Classes 1-7)" (Kakinada).
+- 2 were left out as second UDISE codes for schools already listed: Sri Akshara Junior College, Nandigama (same as
+  28160400517) and Sun Bright EM School (same address as 28147102487).
 
 ---
 

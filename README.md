@@ -8,14 +8,14 @@ This repository holds **data only**. Each dataset version is published as a [Rel
 
 | | |
 |---|---|
-| **Version** | v9 |
-| **Rows** | 1,471,114 (1,470,400 distinct schools once the IB/Cambridge copies are set aside) |
-| **Download** | [`ads-schools-v9.csv.gz`](../../releases/latest) (28.2 MB gzipped, 157.9 MB expanded) |
+| **Version** | v10 |
+| **Rows** | 1,472,123 (1,471,409 distinct schools once the IB/Cambridge copies are set aside) |
+| **Download** | [`ads-schools-v10.csv.gz`](../../releases/latest) (28.2 MB gzipped, 158.1 MB expanded) |
 | **What changed** | [`CHANGELOG.md`](CHANGELOG.md): every version since v1. The release also carries a row-by-row change list and the list of removed records. |
 
-**v9 adds 2,152 schools**, mostly in Telangana and West Bengal, that the original UDISE+ collection missed. Like v8, it lists operational schools only: 227,527 UDISE+ schools that are closed, merged or otherwise not operating were removed after v2. If you used v2, read the [changelog](CHANGELOG.md) first.
+**v10 adds 1,009 schools** in Kerala, Tamil Nadu, Karnataka and Andhra Pradesh that the original UDISE+ collection missed, after v9 added 2,152, mostly in Telangana and West Bengal. Like v8 and v9, it lists operational schools only: 227,527 UDISE+ schools that are closed, merged or otherwise not operating were removed after v2. If you used v2, read the [changelog](CHANGELOG.md) first.
 
-Full column documentation, caveats and checksums are in the [release notes](../../releases/tag/schools-v9). **Read them before using the data.** Three things in particular will give you wrong answers if you don't know about them:
+Full column documentation, caveats and checksums are in the [release notes](../../releases/tag/schools-v10). **Read them before using the data.** Three things in particular will give you wrong answers if you don't know about them:
 
 1. Some schools are filed under an administering organisation instead of a state, so a state filter silently misses them.
 2. The IB and Cambridge rows partly overlap the UDISE rows. Deduplicate on `duplicate_status` before counting.
@@ -29,9 +29,9 @@ What we expect to clean next is listed under **[Coming next](CHANGELOG.md#coming
 
 ## Sources
 
-| Source | Rows in v9 | |
+| Source | Rows in v10 | |
 |---|---:|---|
-| UDISE+ | 1,470,070 | Department of School Education & Literacy, Ministry of Education, Government of India. Operational schools only. 5 of these were added by hand (see the changelog). |
+| UDISE+ | 1,471,079 | Department of School Education & Literacy, Ministry of Education, Government of India. Operational schools only. 5 of these were added by hand (see the changelog). |
 | Cambridge | 778 | [Cambridge school finder](https://connectedtot.com/find-a-cambridge-school/): schools with no UDISE code |
 | IB | 266 | [IB school finder](https://ibo.org/programmes/find-an-ib-school/): schools with no UDISE code |
 
