@@ -7,7 +7,8 @@ Questions, corrections or missing schools: **ram@adsopen.org**
 
 | Version | Released | Rows | Summary |
 |---|---|---:|---|
-| **v10** | 2026-10-22 | 1,472,123 | 1,009 missing schools added in Kerala, Tamil Nadu, Karnataka and Andhra Pradesh |
+| **v10.1** | 2026-12-29 | 1,472,124 | Corrections: 79 names corrected (75 Delhi CM SHRI schools), 1 school added, 1 IB copy marked |
+| v10 | 2026-10-22 | 1,472,123 | 1,009 missing schools added in Kerala, Tamil Nadu, Karnataka and Andhra Pradesh |
 | v9 | 2026-10-10 | 1,471,114 | 2,149 missing schools added in Telangana and West Bengal; 3 more added by hand; 6 names corrected |
 | v8 | 2026-10-07 | 1,468,962 | Operational schools only; 314 names corrected; 385 IB/Cambridge copies identified; 2 missing schools added |
 | v2 | 2026-08-12 | 1,696,488 | v1 + 15 class-range fixes + 1,045 IB and Cambridge schools |
@@ -35,6 +36,40 @@ recorded under its version above.
 Later, not expected this week:
 - A real state for the organisation-filed schools (KVS, NVS, IAF, Navy).
 - Class ranges for international schools that have no UDISE twin.
+
+---
+
+## v10.1 (2026-12-29)
+
+A corrections release on the same data as v10. Nothing was removed.
+
+Files in the release:
+
+| File | What it is |
+|---|---|
+| `ads-schools-v10.1.csv.gz` | The dataset. Same 13 columns as v2, v8, v9 and v10, in the same order. |
+| `changes_since_v10.csv` | **Every row-level change since v10** (82 rows). Columns: `udise_code`, `change`, `column`, `before`, `after`. |
+
+### 79 names corrected
+
+- **75 Delhi CM SHRI schools** renamed "CM SHRI School, Place", from the Delhi Directorate of Education's list. Each was
+  matched on its UDISE code; place spellings follow the UDISE address (e.g. Surajmal Vihar, Kohat Enclave).
+- **PSG Clifton International School, Baliawas** (06180100127, Gurugram): the school formerly listed as Pathways School,
+  Baliawas, under its new name.
+- **VidyaGyan School, Sitapur** (09240607206) and **VidyaGyan School, Bulandshahr** (09111505706): the two campuses
+  now share one spelling, differing only by place.
+- **The Sobha Academy, Panniyankara** (32060200620, Palakkad): spelling ("PANNIYANKKARA") and style.
+
+### 1 school added
+
+- **Sobha Icon Higher Secondary School, Moolamcode** (Palakkad, Kerala), classes 6-12, id `VETIND-0001`. It is not on
+  UDISE+: it is an open-regular school under Kerala SCOLE / DHSE. Schools we add that have no UDISE code get an id
+  starting `VET` (`VETIND-` in India). Its pincode is taken from the village and is not confirmed.
+
+### 1 IB record marked as a copy
+
+- `IBIND-0173` (Pathways School Gurgaon) is now `duplicate` of 06180100127 (PSG Clifton International School,
+  Baliawas). Distinct schools stay at 1,471,409: one added, one now counted as a copy.
 
 ---
 
